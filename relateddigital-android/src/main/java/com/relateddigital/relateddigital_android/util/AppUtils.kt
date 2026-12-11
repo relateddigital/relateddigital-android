@@ -661,7 +661,7 @@ object AppUtils {
         val promoCodesSoldOutMessageFontFamily: String =
             extendedProps.promocodesSoldOutMessageFontFamily.orEmpty()
 
-        val htmlStr: String = writeHtmlToFile(context, "spin_to_win", spinToWinJsStr)
+        val htmlStr: String = writeHtmlToFile(context, "spin_to_win", spinToWinJsStr, "spin_to_win_modern")
 
         if (displayNameFontFamily == "custom") {
             val fontExtension = getFontNameWithExtension(
@@ -1190,14 +1190,14 @@ object AppUtils {
     }
 
     @RequiresApi(api = Build.VERSION_CODES.KITKAT)
-    private fun writeHtmlToFile(context: Context, fileName: String, jsStr: String): String {
+    private fun writeHtmlToFile(context: Context, fileName: String, jsStr: String, jsFileName: String = fileName): String {
         val htmlString: String
         val relatedDigitalCacheDir = context.filesDir
         var `is`: InputStream? = null
         var fos: FileOutputStream? = null
         try {
             val htmlFile = File("$relatedDigitalCacheDir/$fileName.html")
-            val jsFile = File("$relatedDigitalCacheDir/$fileName.js")
+            val jsFile = File("$relatedDigitalCacheDir/$jsFileName.js")
             htmlFile.createNewFile()
             jsFile.createNewFile()
             `is` = context.assets.open("$fileName.html")

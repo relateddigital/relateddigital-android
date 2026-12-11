@@ -110,7 +110,7 @@ interface ApiMethods {
     fun sendLogToGraylog(@Body graylogModel: GraylogModel?): Call<Void>
 
     //Methods for js files -- mbls domain
-    @GET("/spin_to_win.js")
+    @GET("/spin_to_win_modern.js")
     fun getSpinToWinJsFile(
         @HeaderMap headers: Map<String, String>
     ): Call<ResponseBody>
