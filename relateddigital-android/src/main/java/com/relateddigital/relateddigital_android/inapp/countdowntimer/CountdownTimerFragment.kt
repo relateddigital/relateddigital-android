@@ -2,6 +2,7 @@ package com.relateddigital.relateddigital_android.inapp.countdowntimer
 
 import androidx.fragment.app.Fragment
 import android.content.ClipData
+import com.relateddigital.relateddigital_android.util.ClipboardUtils
 import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
@@ -143,7 +144,7 @@ class CountdownTimerFragment : Fragment() {
              //TODO: send click report here
              val clipboard = requireActivity().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
              //TODO: get coupon text from the response instead of view here
-             val clip = ClipData.newPlainText(getString(R.string.coupon_code), binding.couponTextTop.text.toString())
+             val clip = ClipboardUtils.newSensitivePlainText(getString(R.string.coupon_code), binding.couponTextTop.text.toString())
              clipboard.setPrimaryClip(clip)
              Toast.makeText(requireActivity(), getString(R.string.copied_to_clipboard), Toast.LENGTH_LONG).show()
              //TODO track this click later
@@ -160,7 +161,7 @@ class CountdownTimerFragment : Fragment() {
             //TODO: send click report here
             val clipboard = requireActivity().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             //TODO: get coupon text from the response instead of view here
-            val clip = ClipData.newPlainText(getString(R.string.coupon_code), binding.couponTextBottom.text.toString())
+            val clip = ClipboardUtils.newSensitivePlainText(getString(R.string.coupon_code), binding.couponTextBottom.text.toString())
             clipboard.setPrimaryClip(clip)
             Toast.makeText(requireActivity(), getString(R.string.copied_to_clipboard), Toast.LENGTH_LONG).show()
             //TODO track this click later

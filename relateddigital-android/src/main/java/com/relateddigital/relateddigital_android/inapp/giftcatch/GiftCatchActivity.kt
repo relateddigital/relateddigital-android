@@ -1,6 +1,7 @@
 package com.relateddigital.relateddigital_android.inapp.giftcatch
 
 import android.content.ClipData
+import com.relateddigital.relateddigital_android.util.ClipboardUtils
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
@@ -182,7 +183,7 @@ class GiftCatchActivity : FragmentActivity(), GiftCatchCompleteInterface,
 
     override fun copyToClipboard(couponCode: String?, link: String?) {
         val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-        val clip = ClipData.newPlainText("Coupon Code", couponCode)
+        val clip = ClipboardUtils.newSensitivePlainText("Coupon Code", couponCode)
         clipboard.setPrimaryClip(clip)
         Toast.makeText(applicationContext, getString(R.string.copied_to_clipboard), Toast.LENGTH_LONG).show()
         if(!link.isNullOrEmpty()) {

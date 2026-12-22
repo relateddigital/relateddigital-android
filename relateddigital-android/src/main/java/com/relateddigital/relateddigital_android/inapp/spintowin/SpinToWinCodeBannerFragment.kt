@@ -1,6 +1,7 @@
 package com.relateddigital.relateddigital_android.inapp.spintowin
 
 import android.content.ClipData
+import com.relateddigital.relateddigital_android.util.ClipboardUtils
 import android.content.ClipboardManager
 import android.graphics.Color
 import com.relateddigital.relateddigital_android.inapp.SafeColor
@@ -155,7 +156,7 @@ class SpinToWinCodeBannerFragment : Fragment() {
 
         binding.container.setOnClickListener{
             val clipboard = requireActivity().getSystemService(FragmentActivity.CLIPBOARD_SERVICE) as ClipboardManager
-            val clip = ClipData.newPlainText("Coupon Code", bannerCode)
+            val clip = ClipboardUtils.newSensitivePlainText("Coupon Code", bannerCode)
             clipboard.setPrimaryClip(clip)
             Toast.makeText(requireContext(), getString(R.string.copied_to_clipboard), Toast.LENGTH_LONG).show()
         }

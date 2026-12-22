@@ -1,6 +1,7 @@
 package com.relateddigital.relateddigital_android.inapp.choosefavorite
 
 import android.content.ClipData
+import com.relateddigital.relateddigital_android.util.ClipboardUtils
 import android.content.ClipboardManager
 import android.graphics.Color
 import com.relateddigital.relateddigital_android.inapp.SafeColor
@@ -175,7 +176,7 @@ class ChooseFavoriteCodeBannerFragment : Fragment() {
         binding.container.setOnClickListener {
             val clipboard =
                 requireActivity().getSystemService(FragmentActivity.CLIPBOARD_SERVICE) as ClipboardManager
-            val clip = ClipData.newPlainText("Coupon Code", bannerCode)
+            val clip = ClipboardUtils.newSensitivePlainText("Coupon Code", bannerCode)
             clipboard.setPrimaryClip(clip)
             Toast.makeText(
                 requireContext(),

@@ -1,6 +1,7 @@
 package com.relateddigital.relateddigital_android.inapp.halfscreen
 
 import android.content.ClipData
+import com.relateddigital.relateddigital_android.util.ClipboardUtils
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.fragment.app.Fragment
@@ -172,7 +173,7 @@ class HalfScreenFragment : Fragment() {
     private fun copyToClipboard(text: String, button: ImageButton) {
         if (activity != null) {
             val clipboard = requireActivity().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            val clip = ClipData.newPlainText("Promotion Code", text)
+            val clip = ClipboardUtils.newSensitivePlainText("Promotion Code", text)
             clipboard.setPrimaryClip(clip)
             Toast.makeText(requireActivity(), getString(R.string.copied_to_clipboard), Toast.LENGTH_SHORT).show()
 

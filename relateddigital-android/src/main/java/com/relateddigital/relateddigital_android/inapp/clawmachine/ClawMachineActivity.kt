@@ -1,6 +1,7 @@
 package com.relateddigital.relateddigital_android.inapp.clawmachine
 
 import android.content.ClipData
+import com.relateddigital.relateddigital_android.util.ClipboardUtils
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
@@ -184,7 +185,7 @@ class ClawMachineActivity : FragmentActivity(), ClawMachineCompleteInterface,
     override fun copyToClipboard(couponCode: String?) {
         if(!couponCode.isNullOrEmpty()) {
             val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-            val clip = ClipData.newPlainText("Coupon Code", couponCode)
+            val clip = ClipboardUtils.newSensitivePlainText("Coupon Code", couponCode)
             clipboard.setPrimaryClip(clip)
             Toast.makeText(
                 applicationContext,

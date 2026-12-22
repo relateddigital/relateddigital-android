@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ClipData
+import com.relateddigital.relateddigital_android.util.ClipboardUtils
 import android.content.ClipboardManager
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -579,7 +580,7 @@ class InAppNotificationActivity : Activity(), SmileRating.OnSmileySelectionListe
                                 }
                                 val clipboard =
                                     applicationContext.getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-                                val clip = ClipData.newPlainText(
+                                val clip = ClipboardUtils.newSensitivePlainText(
                                     getString(R.string.coupon_code),
                                     mInAppMessage!!.mActionData!!.mPromotionCode
                                 )
@@ -1052,7 +1053,7 @@ class InAppNotificationActivity : Activity(), SmileRating.OnSmileySelectionListe
 
                         val clipboard =
                             applicationContext.getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-                        val clip = ClipData.newPlainText(
+                        val clip = ClipboardUtils.newSensitivePlainText(
                             getString(R.string.coupon_code),
                             mInAppMessage!!.mActionData!!.mPromotionCode
                         )
@@ -1209,7 +1210,7 @@ class InAppNotificationActivity : Activity(), SmileRating.OnSmileySelectionListe
                     bindingSecondPopUp.couponContainer.setOnClickListener {
                         val clipboard =
                             applicationContext.getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-                        val clip = ClipData.newPlainText(
+                        val clip = ClipboardUtils.newSensitivePlainText(
                             getString(R.string.coupon_code),
                             mInAppMessage!!.mActionData!!.mPromotionCode
                         )
@@ -1372,7 +1373,7 @@ class InAppNotificationActivity : Activity(), SmileRating.OnSmileySelectionListe
                 binding.copyButton.setOnClickListener {
                     val clipboard =
                         applicationContext.getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-                    val clip = ClipData.newPlainText(
+                    val clip = ClipboardUtils.newSensitivePlainText(
                         getString(R.string.coupon_code),
                         mInAppMessage!!.mActionData!!.mPromotionCode
                     )
@@ -1397,7 +1398,7 @@ class InAppNotificationActivity : Activity(), SmileRating.OnSmileySelectionListe
             binding.llCouponContainer.setOnClickListener {
                 val clipboard =
                     applicationContext.getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-                val clip = ClipData.newPlainText(
+                val clip = ClipboardUtils.newSensitivePlainText(
                     getString(R.string.coupon_code),
                     mInAppMessage!!.mActionData!!.mPromotionCode
                 )

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ClipData
+import com.relateddigital.relateddigital_android.util.ClipboardUtils
 import android.content.ClipboardManager
 import android.content.Intent
 import android.graphics.Color
@@ -227,7 +228,7 @@ class InAppFullActivity : Activity(), IVisilabs {
             binding.llCouponContainer.setOnClickListener {
                 val clipboard =
                     applicationContext.getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-                val clip = ClipData.newPlainText(
+                val clip = ClipboardUtils.newSensitivePlainText(
                     getString(R.string.coupon_code),
                     mInApp!!.mActionData!!.mPromotionCode
                 )
@@ -258,7 +259,7 @@ class InAppFullActivity : Activity(), IVisilabs {
 
                             val clipboard =
                                 applicationContext.getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-                            val clip = ClipData.newPlainText(
+                            val clip = ClipboardUtils.newSensitivePlainText(
                                 getString(R.string.coupon_code),
                                 mInApp!!.mActionData!!.mPromotionCode
                             )

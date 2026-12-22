@@ -19,6 +19,7 @@ import com.relateddigital.relateddigital_android.network.requestHandler.SpinToWi
 import com.relateddigital.relateddigital_android.network.requestHandler.SubsJsonRequest
 import org.json.JSONObject
 import java.util.*
+import java.util.concurrent.atomic.AtomicBoolean
 
 class SpinToWinJavaScriptInterface internal constructor(webViewDialogFragment: SpinToWinWebDialogFragment,
                                                         @get:JavascriptInterface val response: String) {
@@ -31,6 +32,8 @@ class SpinToWinJavaScriptInterface internal constructor(webViewDialogFragment: S
     private val spinToWinModel: SpinToWin = Gson().fromJson(this.response, SpinToWin::class.java)
     private var subEmail = ""
     private var selectedIndex = -1
+    // The wheel can be spun only once per page; repeated bridge calls must not draw a new code.
+    private val promotionCodeRequested = AtomicBoolean(false)
 
     /**
      * This method closes SpinToWinActivity
@@ -109,6 +112,10 @@ class SpinToWinJavaScriptInterface internal constructor(webViewDialogFragment: S
     @JavascriptInterface
     @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     fun getPromotionCode() {
+        if (!promotionCodeRequested.compareAndSet(false, true)) {
+            Log.w("SpinToWin", "getPromotionCode was already called, ignoring the repeated call!")
+            return
+        }
         var selectedCode: String
         var selectedSliceText: String
         val promotionCodes: MutableList<String> = ArrayList()

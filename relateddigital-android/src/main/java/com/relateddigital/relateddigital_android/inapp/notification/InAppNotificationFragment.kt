@@ -1,6 +1,7 @@
 package com.relateddigital.relateddigital_android.inapp.notification
 
 import android.content.ClipData
+import com.relateddigital.relateddigital_android.util.ClipboardUtils
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
@@ -545,7 +546,7 @@ class InAppNotificationFragment : Fragment() {
             return
         }
         val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        val clip = ClipData.newPlainText("staticCode", staticCode)
+        val clip = ClipboardUtils.newSensitivePlainText("staticCode", staticCode)
         clipboard.setPrimaryClip(clip)
         Toast.makeText(requireContext(), "Kod kopyalandı!", Toast.LENGTH_SHORT).show()
     }
