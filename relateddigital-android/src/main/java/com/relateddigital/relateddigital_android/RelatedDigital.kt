@@ -1202,6 +1202,37 @@ object RelatedDigital {
         }
     }
 
+    /**
+     * Returns the push message carried by the intent, or null if there is none.
+     * When the notification is displayed by the system instead of the SDK (payload has a
+     * "notification" block and the app is in background), FCM puts the data fields into the
+     * intent as plain strings. In that case the message is rebuilt from those fields.
+     */
+    @JvmStatic
+    fun getNotification(context: Context, intent: Intent?): Message? {
+        if (intent == null) {
+            return null
+        }
+
+        val rawMessage = intent.getSerializableExtra("message")
+        if (rawMessage is Message) {
+            return rawMessage
+        }
+
+        // emPushSp exists only in the pushes sent by Related Digital
+        if (rawMessage is String && intent.getStringExtra("emPushSp") != null) {
+            val data = HashMap<String, String?>()
+            intent.extras?.let { extras ->
+                for (key in extras.keySet()) {
+                    (extras.get(key) as? String)?.let { data[key] = it }
+                }
+            }
+            return Message(context, data)
+        }
+
+        return null
+    }
+
     @JvmStatic
     fun sendPushNotificationOpenReport(context: Context, message: Message) {
         // model değişkeninin null olup olmadığını güvenli bir şekilde kontrol edelim
