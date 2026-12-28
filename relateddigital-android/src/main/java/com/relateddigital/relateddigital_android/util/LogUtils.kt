@@ -27,7 +27,7 @@ object LogUtils {
         fun getLogConfig(): Call<LogConfig>
     }
 
-    private fun shouldSendLog(context: Context): Boolean {
+    internal fun shouldSendLog(context: Context): Boolean {
         return try {
             val apiService = LogConfigApiClient.client?.create(LogConfigApi::class.java)
             val call = apiService?.getLogConfig()
@@ -85,6 +85,13 @@ object LogUtils {
             Log.i(LOG_TAG, "Log sending skipped due to configuration")
             return
         }
+        sendGraylogMessage(buildGraylogModel(context, logLevel, logMessage, logPlace))
+    }
+
+    internal fun buildGraylogModel(
+        context: Context, logLevel: String, logMessage: String,
+        logPlace: String
+    ): GraylogModel {
         val graylogModel = GraylogModel()
         graylogModel.logLevel = logLevel
         graylogModel.logMessage = logMessage
@@ -101,7 +108,6 @@ object LogUtils {
         graylogModel.userAgent = RelatedDigital.getRelatedDigitalModel(context).getUserAgent()
         graylogModel.identifierForVendor = RelatedDigital.getRelatedDigitalModel(context).getIdentifierForVendor()
         graylogModel.extra = RelatedDigital.getRelatedDigitalModel(context).getExtra()
-
-        sendGraylogMessage(graylogModel)
+        return graylogModel
     }
 }

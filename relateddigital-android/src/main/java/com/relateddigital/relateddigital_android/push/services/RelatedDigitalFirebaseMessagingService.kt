@@ -44,6 +44,7 @@ open class RelatedDigitalFirebaseMessagingService : FirebaseMessagingService() {
         @JvmStatic // Java'dan da kolayca çağrılabilmesi için (opsiyonel)
         fun handlePushMessage(context: Context, remoteMessage: RemoteMessage) {
             Log.d(LOG_TAG, "Handling push message statically")
+            PushImageLogger.flushPending(context)
             val remoteMessageData = remoteMessage.data
             if (remoteMessageData.isEmpty()) {
                 Log.e(LOG_TAG, "Push message is empty!")
@@ -152,7 +153,7 @@ open class RelatedDigitalFirebaseMessagingService : FirebaseMessagingService() {
                                         context,
                                         pushMessage,
                                         // AppUtils metotları 'this' yerine 'context' alacak
-                                        AppUtils.getBitMapFromUri(context, it),
+                                        AppUtils.getBitMapFromUri(context, it, pushMessage.pushId),
                                         notificationId
                                     )
                                 }

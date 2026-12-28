@@ -68,6 +68,7 @@ open class RelatedDigitalHuaweiMessagingService : HmsMessageService() {
     }
 
     private fun handleMessage(remoteMessage: RemoteMessage) {
+        PushImageLogger.flushPending(this)
         val remoteMessageData = remoteMessage.dataOfMap
         if (remoteMessageData.isNullOrEmpty()) {
             Log.e(LOG_TAG, "Push message is empty!")
@@ -167,7 +168,7 @@ open class RelatedDigitalHuaweiMessagingService : HmsMessageService() {
                         pushNotificationManager.generateNotification(
                             this,
                             pushMessage,
-                            if (mediaUrl.isNullOrBlank()) null else AppUtils.getBitMapFromUri(this, mediaUrl),
+                            if (mediaUrl.isNullOrBlank()) null else AppUtils.getBitMapFromUri(this, mediaUrl, pushMessage.pushId),
                             notificationId
                         )
                     }

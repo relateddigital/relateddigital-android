@@ -8,6 +8,7 @@ import com.relateddigital.relateddigital_android.constants.Constants
 import com.relateddigital.relateddigital_android.model.CarouselItem
 import com.relateddigital.relateddigital_android.util.AppUtils
 import com.relateddigital.relateddigital_android.util.ImageUtils
+import com.relateddigital.relateddigital_android.util.PushImageLogger
 import java.util.ArrayList
 
 class CarouselImageDownloaderManager(
@@ -87,10 +88,18 @@ class CarouselImageDownloaderManager(
                         bit,
                         Constants.CAROUSAL_IMAGE_BEGENNING + currentTimeInMillis
                     )
+                    if (imagePath == null) {
+                        PushImageLogger.report(context, PushImageLogger.SDK_DEVICE,
+                            "carousel image could not be saved to internal storage", imageUrl, null,
+                            mapOf("source" to "carousel"))
+                    }
                 }
             } catch (t: Throwable) {
                 imagePath = null
                 Log.e(TAG, "Carousel image could not be downloaded : " + t.message)
+                PushImageLogger.report(context, PushImageLogger.categoryFor(t),
+                    "carousel image could not be processed", imageUrl, null,
+                    mapOf("source" to "carousel") + PushImageLogger.errorDetails(t))
             }
             try {
                 if (imagePath == null) {

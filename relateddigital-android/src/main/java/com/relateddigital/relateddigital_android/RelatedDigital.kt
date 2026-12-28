@@ -123,6 +123,8 @@ object RelatedDigital {
         createRemoteConfigJob(context)
 
         getCapture(context).configure(captureApiKey, model!!.getExVisitorId(), isExistingInstall)
+
+        PushImageLogger.flushPending(context)
     }
 
     private fun createInitialModel(context: Context): RelatedDigitalModel {
